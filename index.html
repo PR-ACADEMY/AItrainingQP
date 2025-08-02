@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI in Education Training | Dhanbad Public School</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --dark: #1d3557;
+            --light: #f8f9fa;
+            --english: #ff6b6b;
+            --maths: #4d96ff;
+            --science: #6bcb77;
+            --social: #ffd93d;
+            --hindi: #ff9f45;
+            --sanskrit: #9b5de5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 4px 20px rgba(67, 97, 238, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+            z-index: 1;
+        }
+        
+        .logo-container {
+            background-color: white;
+            border-radius: 50%;
+            padding: 10px;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo-container i {
+            font-size: 3.5rem;
+            color: var(--primary);
+        }
+        
+        .school-name {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            font-size: 2.2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .nav-tabs {
+            border-bottom: 3px solid rgba(67, 97, 238, 0.2);
+            margin: 2rem 0 1rem;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .nav-tabs .nav-link {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--dark);
+            border: none;
+            border-bottom: 4px solid transparent;
+            margin: 0 5px;
+            padding: 15px 25px;
+            transition: all 0.3s;
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            background: rgba(255,255,255,0.7);
+        }
+        
+        .nav-tabs .nav-link.active {
+            background: white;
+            color: var(--primary);
+            border-bottom: 4px solid var(--primary);
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .nav-tabs .nav-link:hover:not(.active) {
+            background: rgba(255,255,255,0.9);
+            color: var(--secondary);
+        }
+        
+        .tab-content {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            padding: 30px;
+            margin-bottom: 40px;
+            min-height: 600px;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .subject-card {
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: none;
+            margin-bottom: 25px;
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .card-header {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            padding: 20px;
+            border: none;
+        }
+        
+        .english-card .card-header {
+            background: linear-gradient(90deg, var(--english), #ff8e8e);
+            color: white;
+        }
+        
+        .maths-card .card-header {
+            background: linear-gradient(90deg, var(--maths), #77a7ff);
+            color: white;
+        }
+        
+        .science-card .card-header {
+            background: linear-gradient(90deg, var(--science), #8cdd96);
+            color: white;
+        }
+        
+        .social-card .card-header {
+            background: linear-gradient(90deg, var(--social), #ffe270);
+            color: #333;
+        }
+        
+        .hindi-card .card-header {
+            background: linear-gradient(90deg, var(--hindi), #ffb870);
+            color: white;
+        }
+        
+        .sanskrit-card .card-header {
+            background: linear-gradient(90deg, var(--sanskrit), #b18aff);
+            color: white;
+        }
+        
+        .prompt-box {
+            background: rgba(248, 249, 250, 0.7);
+            border-left: 4px solid var(--accent);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .prompt-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent);
+        }
+        
+        .ai-model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .model-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border: 1px solid rgba(67, 97, 238, 0.1);
+        }
+        
+        .model-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .model-logo {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            background: rgba(67, 97, 238, 0.05);
+        }
+        
+        .model-name {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 15px 0 5px;
+        }
+        
+        .model-url {
+            font-weight: 600;
+            word-break: break-all;
+            color: var(--secondary);
+        }
+        
+        .feature-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .animated-icon {
+            animation: pulse 2s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .footer {
+            background: linear-gradient(90deg, var(--dark) 0%, #2a3b5e 100%);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+        
+        .developer {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            text-align: center;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-tabs .nav-link {
+                padding: 12px 15px;
+                font-size: 0.9rem;
+                margin-bottom: 5px;
+            }
+            
+            .school-name {
+                font-size: 1.8rem;
+            }
+            
+            .tab-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-2 d-flex justify-content-center">
+                    <div class="logo-container">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                </div>
+                <div class="col-md-8 text-center">
+                    <h1 class="school-name">Dhanbad Public School</h1>
+                    <p class="subtitle">AI in Education - Teacher Training Program</p>
+                </div>
+                <div class="col-md-2 text-center">
+                    <div class="badge bg-light text-dark p-2 fs-6">Training Materials</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="container mt-4">
+        <ul class="nav nav-tabs" id="trainingTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="intro-tab" data-bs-toggle="tab" data-bs-target="#intro" type="button" role="tab">
+                    <i class="fas fa-home me-2"></i>Introduction
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="english-tab" data-bs-toggle="tab" data-bs-target="#english" type="button" role="tab">
+                    <i class="fas fa-language me-2"></i>English
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="maths-tab" data-bs-toggle="tab" data-bs-target="#maths" type="button" role="tab">
+                    <i class="fas fa-calculator me-2"></i>Maths
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="science-tab" data-bs-toggle="tab" data-bs-target="#science" type="button" role="tab">
+                    <i class="fas fa-flask me-2"></i>Science
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="social-tab" data-bs-toggle="tab" data-bs-target="#social" type="button" role="tab">
+                    <i class="fas fa-globe-asia me-2"></i>Social Science
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="hindi-tab" data-bs-toggle="tab" data-bs-target="#hindi" type="button" role="tab">
+                    <i class="fas fa-book me-2"></i>Hindi
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="sanskrit-tab" data-bs-toggle="tab" data-bs-target="#sanskrit" type="button" role="tab">
+                    <i class="fas fa-om me-2"></i>Sanskrit
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="models-tab" data-bs-toggle="tab" data-bs-target="#models" type="button" role="tab">
+                    <i class="fas fa-robot me-2"></i>AI Models
+                </button>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="container">
+        <div class="tab-content" id="trainingTabsContent">
+            <!-- Introduction Tab -->
+            <div class="tab-pane fade show active" id="intro" role="tabpanel">
+                <h2 class="section-title">AI in Education: Transforming Teaching</h2>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm mb-4">
+                            <div class="card-body">
+                                <h3 class="card-title text-primary mb-4">Why AI for Teachers?</h3>
+                                <p class="lead">Artificial Intelligence is revolutionizing education, providing powerful tools to enhance teaching effectiveness and student engagement.</p>
+                                
+                                <div class="d-flex align-items-start mb-3">
+                                    <div class="bg-primary text-white p-3 rounded-circle me-3">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div>
+                                        <h5>Time Efficiency</h5>
+                                        <p>Reduce hours spent on lesson planning and assessment</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex align-items-start mb-3">
+                                    <div class="bg-success text-white p-3 rounded-circle me-3">
+                                        <i class="fas fa-lightbulb"></i>
+                                    </div>
+                                    <div>
+                                        <h5>Creative Inspiration</h5>
+                                        <p>Generate innovative teaching ideas and resources</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex align-items-start">
+                                    <div class="bg-warning text-white p-3 rounded-circle me-3">
+                                        <i class="fas fa-user-graduate"></i>
+                                    </div>
+                                    <div>
+                                        <h5>Personalized Learning</h5>
+                                        <p>Create differentiated materials for diverse learners</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body">
+                                <h3 class="card-title text-primary mb-4">Getting Started with AI</h3>
+                                
+                                <div class="alert alert-info mb-4">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    AI tools are assistants - always review and adapt their outputs for your classroom context
+                                </div>
+                                
+                                <h5 class="mt-4 mb-3">Basic Prompt Structure:</h5>
+                                <div class="prompt-box">
+                                    <p>"Act as a [subject] teacher for [grade level]. Create [type of resource] about [topic] that includes [specific elements]."</p>
+                                </div>
+                                
+                                <h5 class="mt-4 mb-3">Example Prompt:</h5>
+                                <div class="prompt-box">
+                                    <p>"Act as a science teacher for Class 9. Create a lesson plan about photosynthesis that includes a hands-on activity, discussion questions, and a 5-question quiz."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="card border-primary">
+                            <div class="card-body">
+                                <h4 class="card-title text-primary">
+                                    <i class="fas fa-graduation-cap me-2"></i>
+                                    Training Objectives
+                                </h4>
+                                <ul class="feature-list mt-3">
+                                    <li>Understand how to effectively use AI in lesson planning</li>
+                                    <li>Create subject-specific resources using AI prompts</li>
+                                    <li>Develop assessment materials with AI assistance</li>
+                                    <li>Generate differentiated learning materials</li>
+                                    <li>Utilize AI for administrative tasks and communication</li>
+                                    <li>Explore ethical considerations of AI in education</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- English Tab -->
+            <div class="tab-pane fade" id="english" role="tabpanel">
+                <h2 class="section-title">AI for English Teaching</h2>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="subject-card english-card">
+                            <div class="card-header">
+                                <i class="fas fa-book me-2"></i>Literature & Comprehension
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Sample Prompts:</h5>
+                                <div class="prompt-box">
+                                    "Generate 5 discussion questions about the theme of justice in 'To Kill a Mockingbird' for Class 10 students."
+                                </div>
+                                <div class="prompt-box">
+                                    "Create a character analysis worksheet for Hamlet focusing on his internal conflicts."
+                                </div>
+                                <div class="prompt-box">
+                                    "Write a modern retelling of a Shakespearean sonnet suitable for Class 9 students."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="subject-card english-card">
+                            <div class="card-header">
+                                <i class="fas fa-pencil-alt me-2"></i>Writing & Grammar
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Sample Prompts:</h5>
+                                <div class="prompt-box">
+                                    "Create a step-by-step guide to writing persuasive essays for Class 8 students."
+                                </div>
+                                <div class="prompt-box">
+                                    "Generate 10 sentences with grammatical errors for students to correct, focusing on subject-verb agreement."
+                                </div>
+                                <div class="prompt-box">
+                                    "Develop a creative writing prompt about climate change for a Class 7 narrative writing assignment."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm mt-4">
+                            <div class="card-body">
+                                <h4 class="text-primary">
+                                    <i class="fas fa-lightbulb me-2 animated-icon"></i>
+                                    Advanced English Teaching Ideas
+                                </h4>
+                                <div class="row mt-3">
+                                    <div class="col-md-4">
+                                        <div class="d-flex align-items-start mb-3">
+                                            <div class="bg-primary text-white p-2 rounded-circle me-3">
+                                                <i class="fas fa-theater-masks"></i>
+                                            </div>
+                                            <div>
+                                                <h6>Drama Activities</h6>
+                                                <p class="small mb-0">Generate role-play scenarios based on literary texts</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="d-flex align-items-start mb-3">
+                                            <div class="bg-success text-white p-2 rounded-circle me-3">
+                                                <i class="fas fa-debate"></i>
+                                            </div>
+                                            <div>
+                                                <h6>Debate Preparation</h6>
+                                                <p class="small mb-0">Create debate topics with supporting arguments</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="d-flex align-items-start mb-3">
+                                            <div class="bg-warning text-white p-2 rounded-circle me-3">
+                                                <i class="fas fa-spell-check"></i>
+                                            </div>
+                                            <div>
+                                                <h6>Vocabulary Builders</h6>
+                                                <p class="small mb-0">Generate context-based vocabulary exercises</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Maths Tab -->
+            <div class="tab-pane fade" id="maths" role="tabpanel">
+                <h2 class="section-title">AI for Mathematics Teaching</h2>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="subject-card maths-card">
+                            <div class="card-header">
+                                <i class="fas fa-shapes me-2"></i>Concept Development
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Sample Prompts:</h5>
+                                <div class="prompt-box">
+                                    "Create a real-world application problem for quadratic equations suitable for Class 10 students."
+                                </div>
+                                <div class="prompt-box">
+                                    "Develop a step-by-step visual explanation of the Pythagorean theorem with diagrams."
+                                </div>
+                                <div class="prompt-box">
+                                    "Generate 5 word problems on percentage calculations for Class 7 with varying difficulty levels."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="subject-card maths-card">
+                            <div class="card-header">
+                                <i class="fas fa-calculator me-2"></i>Practice & Assessment
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Sample Prompts:</h5>
+                                <div class="prompt-box">
+                                    "Create a 10-question quiz on algebraic expressions for Class 8 with answer key."
+                                </div>
+                                <div class="prompt-box">
+                                    "Generate a worksheet on geometry proofs with scaffolding for different ability levels."
+                                </div>
+                                <div class="prompt-box">
+                                    "Develop 5 multi-step problems on probability for Class 12 with detailed solutions."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm mt-4">
+                            <div class="card-body">
+                                <h4 class="text-primary">
+                                    <i class="fas fa-chart-line me-2 animated-icon"></i>
+                                    Enhancing Math Teaching with AI
+                                </h4>
+                                <div class="row mt-3">
+                                    <div class="col-md-4">
+                                        <div class="d-flex align-items-start mb-3">
+                                            <div class="bg-primary text-white p-2 rounded-circle me-3">
+                                                <i class="fas fa-puzzle-piece"></i>
+                                            </div>
+                                            <div>
+                                                <h6>Problem Variations</h6>
+                                                <p class="small mb-0">Generate multiple versions of problems</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="d-flex align-items-start mb-3">
+                                            <div class="bg-success text-white p-2 rounded-circle me-3">
+                                                <i class="fas fa-project-diagram"></i>
+                                            </div>
+                                            <div>
+                                                <h6>Visual Explanations</h6>
+                                                <p class="small mb-0">Create diagram-based solutions</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="d-flex align-items-start mb-3">
+                                            <div class="bg-warning text-white p-2 rounded-circle me-3">
+                                                <i class="fas fa-gamepad"></i>
+                                            </div>
+                                            <div>
+                                                <h6>Math Games</h6>
+                                                <p class="small mb-0">Develop engaging math activities</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Science Tab -->
+            <div class="tab-pane fade" id="science" role="tabpanel">
+                <h2 class="section-title">AI for Science Teaching</h2>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="subject-card science-card">
+                            <div class="card-header">
+                                <i class="fas fa-atom me-2"></i>Physics & Chemistry
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Sample Prompts:</h5>
+                                <div class="prompt-box">
+                                    "Create a hands-on experiment to demonstrate Newton's laws of motion using everyday materials."
+                                </div>
+                                <div class="prompt-box">
+                                    "Develop a concept map showing the relationship between different types of chemical reactions."
+                                </div>
+                                <div class="prompt-box">
+                                    "Generate 5 real-world application questions about electricity for Class 10 students."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="subject-card science-card">
+                            <div class="card-header">
+                                <i class="fas fa-dna me-2"></i>Biology & Environment
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Sample Prompts:</h5>
+                                <div class="prompt-box">
+                                    "Create a diagram-based worksheet on the human digestive system with labeling and function questions."
+                                </div>
+                                <div class="prompt-box">
+                                    "Develop a project outline for students to investigate local biodiversity."
+                                </div>
+                                <div class="prompt-box">
+                                    "Generate a case study on climate change impacts with discussion questions for Class 9."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Social Science Tab -->
+            <div class="tab-pane fade" id="social" role="tabpanel">
+                <h2 class="section-title">AI for Social Science Teaching</h2>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="subject-card social-card">
+                            <div class="card-header">
+                                <i class="fas fa-landmark me-2"></i>History & Civics
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Sample Prompts:</h5>
+                                <div class="prompt-box">
+                                    "Create a timeline of the Indian independence movement with key events for Class 8."
+                                </div>
+                                <div class="prompt-box">
+                                    "Develop a role-play activity about the Indian Constitution for Class 9 students."
+                                </div>
+                                <div class="prompt-box">
+                                    "Generate a comparative analysis of different forms of government with real-world examples."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="subject-card social-card">
+                            <div class="card-header">
+                                <i class="fas fa-globe-asia me-2"></i>Geography & Economics
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Sample Prompts:</h5>
+                                <div class="prompt-box">
+                                    "Create a map-based activity on Indian states and their geographical features."
+                                </div>
+                                <div class="prompt-box">
+                                    "Develop a case study on sustainable development practices in Jharkhand."
+                                </div>
+                                <div class="prompt-box">
+                                    "Generate a simulation activity about supply and demand for Class 10 economics."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hindi Tab -->
+            <div class="tab-pane fade" id="hindi" role="tabpanel">
+                <h2 class="section-title">AI for Hindi Teaching</h2>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="subject-card hindi-card">
+                            <div class="card-header">
+                                <i class="fas fa-book-open me-2"></i>भाषा एवं साहित्य
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Sample Prompts:</h5>
+                                <div class="prompt-box">
+                                    "कक्षा 9 के लिए मुंशी प्रेमचंद की कहानी 'ईदगाह' पर चर्चा प्रश्न उत्पन्न करें"
+                                </div>
+                                <div class="prompt-box">
+                                    "कक्षा 10 के छात्रों के लिए हिंदी व्याकरण पर एक कार्यपत्रक बनाएं जिसमें मुहावरे और लोकोक्तियाँ शामिल हों"
+                                </div>
+                                <div class="prompt-box">
+                                    "हिंदी कविता लेखन के लिए एक रचनात्मक लेखन प्रारूप विकसित करें"
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="subject-card hindi-card">
+                            <div class="card-header">
+                                <i class="fas fa-pencil-alt me-2"></i>रचनात्मक लेखन
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Sample Prompts:</h5>
+                                <div class="prompt-box">
+                                    "कक्षा 8 के छात्रों के लिए अनौपचारिक पत्र लेखन का एक नमूना तैयार करें"
+                                </div>
+                                <div class="prompt-box">
+                                    "पर्यावरण संरक्षण पर निबंध लेखन के लिए एक रूपरेखा उत्पन्न करें"
+                                </div>
+                                <div class="prompt-box">
+                                    "हिंदी में वाद-विवाद प्रतियोगिता के लिए विषय सुझाएं"
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sanskrit Tab -->
+            <div class="tab-pane fade" id="sanskrit" role="tabpanel">
+                <h2 class="section-title">AI for Sanskrit Teaching</h2>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="subject-card sanskrit-card">
+                            <div class="card-header">
+                                <i class="fas fa-om me-2"></i>संस्कृत भाषा
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Sample Prompts:</h5>
+                                <div class="prompt-box">
+                                    "कक्षा 8 के लिए धातुरूप प्रयोग पर अभ्यास प्रश्न उत्पन्न करें"
+                                </div>
+                                <div class="prompt-box">
+                                    "रामायण से श्लोकों का चयन करें और उनका हिंदी में अनुवाद प्रदान करें"
+                                </div>
+                                <div class="prompt-box">
+                                    "संस्कृत में संवाद लेखन के लिए एक कार्यपत्रक विकसित करें"
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="subject-card sanskrit-card">
+                            <div class="card-header">
+                                <i class="fas fa-book me-2"></i>साहित्य एवं संस्कृति
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Sample Prompts:</h5>
+                                <div class="prompt-box">
+                                    "संस्कृत सुभाषितानि पर एक प्रश्नोत्तरी तैयार करें"
+                                </div>
+                                <div class="prompt-box">
+                                    "प्राचीन भारतीय विज्ञान में संस्कृत के योगदान पर एक लघु निबंध उत्पन्न करें"
+                                </div>
+                                <div class="prompt-box">
+                                    "संस्कृत में कहानी लेखन गतिविधि के लिए एक रूपरेखा बनाएं"
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AI Models Tab -->
+            <div class="tab-pane fade" id="models" role="tabpanel">
+                <h2 class="section-title">AI Models for Education</h2>
+                <p class="lead mb-4">Explore these powerful AI tools to enhance your teaching practice</p>
+                
+                <div class="ai-model-grid">
+                    <!-- ChatGPT -->
+                    <div class="model-card">
+                        <div class="model-logo text-primary">
+                            <i class="fab fa-openai"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="model-name">ChatGPT</h3>
+                            <p class="card-text">Advanced conversational AI for content creation and Q&A</p>
+                            <p class="model-url"><strong>URL:</strong> <a href="https://chat.openai.com" target="_blank">chat.openai.com</a></p>
+                            <ul class="feature-list mt-3">
+                                <li>Lesson planning assistance</li>
+                                <li>Content generation</li>
+                                <li>Question bank creation</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Gemini -->
+                    <div class="model-card">
+                        <div class="model-logo text-warning">
+                            <i class="fab fa-google"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="model-name">Gemini</h3>
+                            <p class="card-text">Google's AI assistant with strong research capabilities</p>
+                            <p class="model-url"><strong>URL:</strong> <a href="https://gemini.google.com" target="_blank">gemini.google.com</a></p>
+                            <ul class="feature-list mt-3">
+                                <li>Research support</li>
+                                <li>Multimodal input</li>
+                                <li>Integrated with Google Workspace</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Microsoft Copilot -->
+                    <div class="model-card">
+                        <div class="model-logo text-info">
+                            <i class="fab fa-microsoft"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="model-name">Microsoft Copilot</h3>
+                            <p class="card-text">AI assistant integrated with Microsoft 365</p>
+                            <p class="model-url"><strong>URL:</strong> <a href="https://copilot.microsoft.com" target="_blank">copilot.microsoft.com</a></p>
+                            <ul class="feature-list mt-3">
+                                <li>Document creation</li>
+                                <li>Presentation assistance</li>
+                                <li>Data analysis</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Claude -->
+                    <div class="model-card">
+                        <div class="model-logo text-success">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="model-name">Claude</h3>
+                            <p class="card-text">AI assistant focused on helpfulness and harmlessness</p>
+                            <p class="model-url"><strong>URL:</strong> <a href="https://claude.ai" target="_blank">claude.ai</a></p>
+                            <ul class="feature-list mt-3">
+                                <li>Long document processing</li>
+                                <li>Ethical AI practices</li>
+                                <li>File upload capability</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Bhashini -->
+                    <div class="model-card">
+                        <div class="model-logo text-danger">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="model-name">Bhashini</h3>
+                            <p class="card-text">Indian government initiative for Indian languages</p>
+                            <p class="model-url"><strong>URL:</strong> <a href="https://bhashini.gov.in" target="_blank">bhashini.gov.in</a></p>
+                            <ul class="feature-list mt-3">
+                                <li>Hindi & Sanskrit support</li>
+                                <li>Translation tools</li>
+                                <li>Voice-to-text capabilities</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Perplexity -->
+                    <div class="model-card">
+                        <div class="model-logo text-primary">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="model-name">Perplexity AI</h3>
+                            <p class="card-text">Research-focused AI with source citations</p>
+                            <p class="model-url"><strong>URL:</strong> <a href="https://perplexity.ai" target="_blank">perplexity.ai</a></p>
+                            <ul class="feature-list mt-3">
+                                <li>Fact-based responses</li>
+                                <li>Source references</li>
+                                <li>Research assistance</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-primary mt-4">
+                    <div class="card-body">
+                        <h4 class="card-title text-primary">
+                            <i class="fas fa-graduation-cap me-2 animated-icon"></i>
+                            Getting Started with AI Models
+                        </h4>
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-start mb-4">
+                                    <div class="bg-primary text-white p-2 rounded-circle me-3">
+                                        1
+                                    </div>
+                                    <div>
+                                        <h5>Create an Account</h5>
+                                        <p>Sign up using your school email address</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex align-items-start mb-4">
+                                    <div class="bg-primary text-white p-2 rounded-circle me-3">
+                                        3
+                                    </div>
+                                    <div>
+                                        <h5>Review and Adapt</h5>
+                                        <p>Always customize AI outputs for your classroom</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-start mb-4">
+                                    <div class="bg-primary text-white p-2 rounded-circle me-3">
+                                        2
+                                    </div>
+                                    <div>
+                                        <h5>Start with Simple Prompts</h5>
+                                        <p>Use the examples from this training as templates</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex align-items-start">
+                                    <div class="bg-primary text-white p-2 rounded-circle me-3">
+                                        4
+                                    </div>
+                                    <div>
+                                        <h5>Explore Advanced Features</h5>
+                                        <p>Upload documents, ask follow-up questions, request revisions</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 mb-4 mb-md-0">
+                    <h4>About This Training</h4>
+                    <p>This comprehensive training program is designed exclusively for teachers of Dhanbad Public School to enhance their teaching practices through artificial intelligence. The materials focus on practical applications of AI in diverse subject areas.</p>
+                    <p>All content is intended for educational purposes within the school community. Teachers are encouraged to adapt these resources to their specific classroom contexts.</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <div class="d-inline-block p-3 mb-3 rounded-circle" style="background: rgba(255,255,255,0.1);">
+                        <i class="fas fa-user-tie fa-2x"></i>
+                    </div>
+                    <div class="developer">
+                        <p>Training Program Developed by</p>
+                        <h4>P.R. Banerjee</h4>
+                        <p>Education Technology Specialist</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Activate the first tab
+        const firstTab = new bootstrap.Tab(document.getElementById('intro-tab'));
+        firstTab.show();
+        
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Store the active tab in localStorage
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                localStorage.setItem('activeTab', this.id);
+            });
+        });
+        
+        // Retrieve the active tab from localStorage
+        const activeTabId = localStorage.getItem('activeTab');
+        if (activeTabId) {
+            const activeTab = new bootstrap.Tab(document.getElementById(activeTabId));
+            activeTab.show();
+        }
+        
+        // Add animation to section titles when in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = "fadeIn 1s forwards";
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.section-title').forEach(title => {
+            title.style.opacity = "0";
+            observer.observe(title);
+        });
+        
+        // Add custom animation
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
